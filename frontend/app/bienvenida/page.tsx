@@ -197,14 +197,14 @@ function Acciones({ className }: { className?: string }) {
   return (
     <div className={className}>
       <div className="flex flex-wrap gap-3">
-        <Button asChild size="lg" className="h-11 px-5">
+        <Button asChild size="lg" className="h-11 px-5 xl:h-12 xl:px-6 xl:text-base">
           <Link href="/entrar">
             <Eye className="size-4" />
             Probar la demo
             <ArrowRight className="size-4" />
           </Link>
         </Button>
-        <Button asChild size="lg" variant="outline" className="h-11 px-5">
+        <Button asChild size="lg" variant="outline" className="h-11 px-5 xl:h-12 xl:px-6 xl:text-base">
           <a href={BOT} target="_blank" rel="noreferrer">
             <MarcaTelegram className="size-4" />
             Reportar por Telegram
@@ -228,7 +228,7 @@ export default function Bienvenida() {
     <div className="min-h-screen bg-background">
       {/* --- Barra --- */}
       <header className="sticky top-0 z-30 border-b bg-background/80 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-6xl items-center gap-6 px-4 sm:px-6">
+        <div className="mx-auto flex h-14 max-w-7xl items-center gap-6 px-4 sm:px-6">
           <Link href="/bienvenida" className="flex items-center gap-2">
             <Image
               src="/marca/avatar-bot.png"
@@ -269,16 +269,16 @@ export default function Bienvenida() {
             aria-hidden
             className="pointer-events-none absolute -right-24 bottom-0 size-104 rounded-full bg-atencion/10 blur-3xl"
           />
-          <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:py-24">
+          <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 lg:min-h-[calc(100svh-3.5rem)] lg:grid-cols-[1.05fr_1.1fr] lg:gap-14 lg:px-8 lg:py-12">
             <div>
               <p className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/8 px-3 py-1 text-xs font-medium text-primary">
                 Reportes ciudadanos con IA · El Salvador
               </p>
-              <h1 className="mt-5 text-4xl leading-[1.04] font-semibold tracking-tight text-balance sm:text-5xl lg:text-[3.5rem]">
+              <h1 className="mt-5 text-4xl leading-[1.04] font-semibold tracking-tight text-balance sm:text-5xl lg:text-[3.6rem] xl:text-[3.9rem]">
                 Los problemas de la calle,{" "}
                 <span className="texto-degradado">reportados con una foto.</span>
               </h1>
-              <p className="mt-6 max-w-xl text-lg text-pretty text-muted-foreground">
+              <p className="mt-6 max-w-xl text-lg text-pretty text-muted-foreground xl:text-xl">
                 Los vecinos mandan una foto por Telegram. La IA propone qué es, el
                 código junta los reportes del mismo problema, y quien despacha ve{" "}
                 <span className="font-medium text-foreground">un caso con su evidencia</span>{" "}
@@ -292,7 +292,7 @@ export default function Bienvenida() {
 
         {/* --- Como funciona --- */}
         <section id="como-funciona" className="scroll-mt-16 border-b">
-          <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+          <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
             <Etiqueta>Cómo funciona</Etiqueta>
             <h2 className="mt-3 max-w-2xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
               El modelo propone, el código decide.
@@ -321,7 +321,7 @@ export default function Bienvenida() {
 
         {/* --- La app tal como se ve --- */}
         <section id="que-hace" className="scroll-mt-16 border-b bg-card/40">
-          <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+          <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
             <Etiqueta>Qué hace</Etiqueta>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
               El tablero, tal como se ve.
@@ -368,7 +368,7 @@ export default function Bienvenida() {
 
         {/* --- Medido --- */}
         <section id="como-esta-hecho" className="scroll-mt-16 border-b">
-          <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+          <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
             <Etiqueta>Cómo está hecho</Etiqueta>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
               Medido, no supuesto.
@@ -463,7 +463,7 @@ export default function Bienvenida() {
       </main>
 
       <footer className="border-t">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-6 text-sm text-muted-foreground sm:px-6">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-6 text-sm text-muted-foreground sm:px-6">
           <span>Smart Report · proyecto de portafolio</span>
           <span>
             Hecho por <span className="font-medium text-foreground">Gerardo Amaya</span>

@@ -77,11 +77,11 @@ function Burbuja({ r, llego }: { r: Reporte; llego: boolean }) {
   return (
     <div
       className={cn(
-        "flex items-center gap-3 rounded-2xl rounded-br-md border p-2 pr-3 transition-colors duration-300",
+        "flex items-center gap-3 rounded-2xl rounded-br-md border p-2 pr-3 transition-colors duration-300 xl:gap-4 xl:p-2.5",
         llego ? "bg-primary/10 border-primary/25" : "border-dashed bg-transparent",
       )}
     >
-      <div className="relative size-14 shrink-0 overflow-hidden rounded-xl">
+      <div className="relative size-14 shrink-0 overflow-hidden rounded-xl xl:size-16">
         <AnimatePresence initial={false}>
           {llego ? (
             <motion.div
@@ -90,15 +90,15 @@ function Burbuja({ r, llego }: { r: Reporte; llego: boolean }) {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             >
-              <Bache giro={r.giro} className="size-14" />
+              <Bache giro={r.giro} className="size-14 xl:size-16" />
             </motion.div>
           ) : (
-            <div className="size-14 bg-muted" />
+            <div className="size-14 bg-muted xl:size-16" />
           )}
         </AnimatePresence>
       </div>
-      <div className="min-w-0 text-xs leading-snug">
-        <p className={cn("font-medium", !llego && "text-muted-foreground")}>
+      <div className="min-w-0 text-xs leading-snug xl:text-sm">
+        <p className={cn("font-medium whitespace-nowrap", !llego && "text-muted-foreground")}>
           {llego ? "Foto y ubicación" : "Esperando…"}
         </p>
         <p className="font-mono text-muted-foreground">{r.hora}</p>
@@ -115,8 +115,8 @@ function Fila({ r, visible }: { r: Reporte; visible: boolean }) {
       <Check className="size-4 text-primary" />
     );
   return (
-    <div className="relative min-h-14">
-      {!visible && <div className="h-14 rounded-lg border border-dashed" />}
+    <div className="relative min-h-14 xl:min-h-16">
+      {!visible && <div className="h-14 rounded-lg border border-dashed xl:h-16" />}
       <AnimatePresence>
         {visible && (
           <motion.div
@@ -124,12 +124,12 @@ function Fila({ r, visible }: { r: Reporte; visible: boolean }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             className={cn(
-              "flex items-start gap-3 rounded-lg border p-3",
+              "flex items-start gap-3 rounded-lg border p-3 xl:p-3.5",
               r.decision === "duda" && "border-atencion/40 bg-atencion/8",
             )}
           >
             <span className="mt-0.5">{icono}</span>
-            <div className="min-w-0 text-sm leading-snug">
+            <div className="min-w-0 text-sm leading-snug xl:text-[0.95rem]">
               <p className="font-medium">
                 Reporte de las {r.hora}
                 {r.distancia && (
@@ -162,10 +162,10 @@ export function TresReportesUnCaso({ className }: { className?: string }) {
 
   return (
     <figure className={cn("w-full", className)}>
-      <div className="grid gap-4 rounded-2xl border bg-card/80 p-4 shadow-xl shadow-primary/5 backdrop-blur sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] sm:p-5">
+      <div className="grid gap-4 rounded-2xl border bg-card/80 p-4 shadow-xl shadow-primary/5 backdrop-blur sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] sm:p-5 xl:gap-6 xl:p-7">
         {/* Lo que llega por Telegram */}
         <div className="space-y-2.5">
-          <p className="text-[11px] font-medium tracking-wider text-muted-foreground uppercase">
+          <p className="text-[11px] font-medium tracking-wider text-muted-foreground uppercase xl:text-xs">
             Llega por Telegram
           </p>
           {REPORTES.map((r, i) => (
@@ -176,7 +176,7 @@ export function TresReportesUnCaso({ className }: { className?: string }) {
         {/* Lo que decide el codigo */}
         <div className="space-y-2.5">
           <div className="flex items-center justify-between gap-2">
-            <p className="text-[11px] font-medium tracking-wider text-muted-foreground uppercase">
+            <p className="text-[11px] font-medium tracking-wider text-muted-foreground uppercase xl:text-xs">
               El caso
             </p>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-urgente/30 bg-urgente/10 px-2 py-0.5 text-[11px] font-medium text-urgente">
@@ -185,7 +185,7 @@ export function TresReportesUnCaso({ className }: { className?: string }) {
             </span>
           </div>
           <div className="flex items-baseline justify-between gap-2">
-            <p className="font-semibold tracking-tight">Calle o acera</p>
+            <p className="font-semibold tracking-tight xl:text-lg">Calle o acera</p>
             <p className="font-mono text-xs text-muted-foreground tabular-nums">
               {juntos} {juntos === 1 ? "reporte" : "reportes"}
             </p>

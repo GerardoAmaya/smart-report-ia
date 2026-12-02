@@ -66,6 +66,15 @@ try {
   });
   const pagina = await contexto.newPage();
 
+  // La portada de la bienvenida, con el ejemplo animado ya terminado.
+  if (toca("bienvenida")) {
+    await pagina.goto(`${BASE}/bienvenida`);
+    await pagina.getByText(/Queda aparte, marcado como dudoso/).waitFor({ timeout: 15000 });
+    await pagina.waitForTimeout(800);
+    await pagina.screenshot({ path: `${DESTINO}/bienvenida.jpg`, quality: 82 });
+    console.log(`  ${DESTINO}/bienvenida.jpg`);
+  }
+
   await pagina.goto(`${BASE}/entrar`);
   // La conversacion con el bot, de la bienvenida: los textos salen del codigo
   // del bot, asi que esta captura se rehace sin telefono ni reporte real.

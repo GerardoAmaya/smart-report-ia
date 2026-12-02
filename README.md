@@ -55,6 +55,8 @@ instalar nada. **Quien despacha** mira el sistema ocho horas, y su problema no
 es recibir reportes sino saber cuáles son el mismo. El sistema existe para la
 segunda; la primera es el sensor.
 
+[![La bienvenida: el titular, y el ejemplo de tres reportes del mismo bache donde el código junta dos y deja el tercero como dudoso](docs/capturas/bienvenida.jpg)](https://smart-report-sv.duckdns.org/bienvenida)
+
 ## Pruébalo
 
 Está en producción. Las dos mitades se pueden tocar:

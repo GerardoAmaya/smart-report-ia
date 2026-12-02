@@ -55,7 +55,10 @@ instalar nada. **Quien despacha** mira el sistema ocho horas, y su problema no
 es recibir reportes sino saber cuáles son el mismo. El sistema existe para la
 segunda; la primera es el sensor.
 
-[![La bienvenida: el titular, y el ejemplo de tres reportes del mismo bache donde el código junta dos y deja el tercero como dudoso](docs/capturas/bienvenida.jpg)](https://smart-report-sv.duckdns.org/bienvenida)
+[![Recorrido por el sistema en producción: la bienvenida con su ejemplo de tres reportes, entrar como invitado, el resumen, un caso cerrado con la foto del arreglo y el mapa en 3D](docs/capturas/recorrido.gif)](https://smart-report-sv.duckdns.org/bienvenida)
+
+<sub>Grabado contra producción con el invitado, por un guion:
+`node frontend/scripts/gif.mjs`.</sub>
 
 ## Pruébalo
 
@@ -182,10 +185,15 @@ En el celular el tablero cambia de forma: una barra abajo con Cola, Resumen,
 Caso y Mapa, y cada vista a pantalla completa. Quien despacha desde la calle
 puede asignar, marcar en curso y subir la foto del arreglo desde el teléfono.
 
-<p align="center"><img src="docs/capturas/movil.png" alt="El tablero en un teléfono, con la barra de navegación abajo" width="300"></p>
+<p align="center">
+  <img src="docs/capturas/movil-cola.png" alt="La cola de casos en el teléfono" width="240">
+  <img src="docs/capturas/movil-caso.png" alt="Un caso cerrado con la foto del arreglo, en el teléfono" width="240">
+  <img src="docs/capturas/movil.png" alt="El resumen en el teléfono, con la barra de navegación abajo" width="240">
+</p>
 
 > Las capturas del tablero las saca un guion contra lo que haya en la base, no
-> una mano: `cd frontend && DEMO_PASSWORD=… node scripts/capturas.mjs`.
+> una mano: `cd frontend && DEMO_PASSWORD=… node scripts/capturas.mjs`, y el
+> GIF de arriba otro, `node scripts/gif.mjs`.
 
 ## Cómo funciona por dentro
 

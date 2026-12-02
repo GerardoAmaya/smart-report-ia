@@ -478,6 +478,10 @@ rehacer envejecen con el primer cambio de diseño, y un README con capturas
 viejas miente sobre lo que el proyecto es. Corre en el host y no en el
 contenedor, igual que las pruebas E2E: el navegador tiene que alcanzar la API
 en localhost:8000, y dentro del contenedor ese localhost es otro.
+El GIF del README sale de otro guion, `frontend/scripts/gif.mjs`, que graba un
+recorrido real con el invitado y lo pasa por ffmpeg. Pesa menos de 5 MB a 7
+cuadros y 800 px; a 10 cuadros y 960 px eran 11, y el mapa 3D girando es lo que
+mas pesa.
 
 **El despliegue es una maquina con el compose, no un proveedor administrado.**
 Sale gratis y permanente —Oracle Always Free, R2, DuckDNS, Caddy— y el unico

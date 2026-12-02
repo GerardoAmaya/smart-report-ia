@@ -28,6 +28,7 @@ import {
   ExternalLink,
   Eye,
   Layers,
+  Smartphone,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -184,6 +185,45 @@ function Ventana({ titulo, children }: { titulo: string; children: React.ReactNo
     </div>
   );
 }
+
+/**
+ * Un telefono con una captura dentro. El marco es CSS y no una imagen: hereda
+ * el tema y no pesa nada. La proporcion es la de la captura (390 × 844), asi
+ * que la pantalla nunca se recorta ni se deforma.
+ */
+function Telefono({
+  archivo,
+  alt,
+  className,
+}: {
+  archivo: string;
+  alt: string;
+  className?: string;
+}) {
+  return (
+    <div
+      className={`rounded-[2.4rem] border-[7px] border-foreground/85 bg-foreground/85 p-0.5 shadow-2xl shadow-black/15 ${className ?? ""}`}
+    >
+      <div className="relative overflow-hidden rounded-[1.95rem] bg-background">
+        <Image
+          src={`/bienvenida/${archivo}`}
+          alt={alt}
+          width={780}
+          height={1688}
+          unoptimized
+          loading="lazy"
+          className="h-auto w-full"
+        />
+      </div>
+    </div>
+  );
+}
+
+const TELEFONOS = [
+  { archivo: "movil-cola.webp", alt: "La cola de casos en el teléfono" },
+  { archivo: "movil-caso.webp", alt: "Un caso cerrado con la foto del arreglo, en el teléfono" },
+  { archivo: "movil-resumen.webp", alt: "El resumen en el teléfono" },
+];
 
 function Etiqueta({ children }: { children: React.ReactNode }) {
   return (
@@ -364,6 +404,48 @@ export default function Bienvenida() {
               ))}
             </div>
           </div>
+        </section>
+
+        {/* --- En el telefono --- */}
+        <section className="overflow-hidden border-b">
+          <div className="mx-auto max-w-7xl px-4 pt-20 sm:px-6">
+            <div className="mx-auto max-w-2xl text-center">
+              <p className="inline-flex items-center gap-2 font-mono text-xs font-medium tracking-wider text-primary uppercase">
+                <Smartphone className="size-3.5" /> En el teléfono
+              </p>
+              <h2 className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+                El tablero también va en la calle.
+              </h2>
+              <p className="mt-4 text-pretty text-muted-foreground">
+                Quien supervisa desde el sitio ve la cola, abre el caso y revisa la foto
+                del arreglo desde el navegador del celular, sin instalar nada. La barra
+                de abajo queda al alcance del pulgar.
+              </p>
+            </div>
+
+            {/* Tres en escritorio, el del medio solo en el celular: tres
+                telefonos en 390 px serian tres sellos ilegibles. El de en
+                medio va delante y los de los lados se asoman inclinados. */}
+            <div className="relative mx-auto mt-14 flex max-w-4xl items-start justify-center">
+              <Telefono
+                archivo={TELEFONOS[0].archivo}
+                alt={TELEFONOS[0].alt}
+                className="relative top-12 -mr-10 hidden w-60 -rotate-6 md:block lg:w-64"
+              />
+              <Telefono
+                archivo={TELEFONOS[1].archivo}
+                alt={TELEFONOS[1].alt}
+                className="relative z-10 w-64 sm:w-72"
+              />
+              <Telefono
+                archivo={TELEFONOS[2].archivo}
+                alt={TELEFONOS[2].alt}
+                className="relative top-12 -ml-10 hidden w-60 rotate-6 md:block lg:w-64"
+              />
+            </div>
+          </div>
+          {/* Los telefonos se cortan abajo, como si salieran de la pagina. */}
+          <div className="relative z-20 -mt-16 h-16 bg-linear-to-b from-transparent to-background" />
         </section>
 
         {/* --- Medido --- */}

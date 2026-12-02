@@ -170,6 +170,27 @@ try {
     await tel.waitForTimeout(4000);
     await tel.screenshot({ path: `${DESTINO}/movil.png` });
     console.log(`  ${DESTINO}/movil.png`);
+
+    // Las tres del telefono que usa la bienvenida: la cola, el caso y el mapa.
+    // Se cambia con la barra de abajo, como lo haria una persona.
+    if (toca("movil-pestanas")) {
+      await tel.goto(`${BASE}/?caso=${primero.id}`);
+      await tel.waitForTimeout(3500);
+      await tel.screenshot({ path: `${DESTINO}/movil-caso.png` });
+      console.log(`  ${DESTINO}/movil-caso.png`);
+      for (const [pestana, nombre, espera] of [
+        ["Cola", "movil-cola.png", 2000],
+        ["Mapa", "movil-mapa.png", 6000],
+      ]) {
+        await tel
+          .getByRole("navigation", { name: "Secciones" })
+          .getByRole("button", { name: pestana, exact: true })
+          .click();
+        await tel.waitForTimeout(espera);
+        await tel.screenshot({ path: `${DESTINO}/${nombre}` });
+        console.log(`  ${DESTINO}/${nombre}`);
+      }
+    }
     await movil.close();
   }
 } finally {

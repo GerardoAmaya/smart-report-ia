@@ -702,7 +702,8 @@ que presentarle el sistema cada mañana. Tres reglas: sin datos en vivo, por lo
 mismo que la entrada; lo que no esta medido dice «pendiente»; y nada aparece al
 desplazarse, porque una seccion que espera al scroll sale vacia en una captura
 o en la vista previa de un enlace. Las capturas son las de `capturas.mjs`
-pasadas a WebP en `public/bienvenida/`; si se rehacen, se rehacen tambien ahi.
+pasadas a WebP en `public/bienvenida/`, las del telefono incluidas
+(`SOLO=movil,movil-pestanas`); si se rehacen, se rehacen tambien ahi.
 
 ---
 

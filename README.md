@@ -11,7 +11,8 @@
 
 <p align="center">
   <a href="https://t.me/smartreport_sv_bot"><b>Probar el bot</b></a> ·
-  <a href="https://smart-report-sv.duckdns.org"><b>Abrir el tablero</b></a> ·
+  <a href="https://smart-report-sv.duckdns.org/bienvenida"><b>Ver la presentación</b></a> ·
+  <a href="https://smart-report-sv.duckdns.org/entrar"><b>Abrir el tablero</b></a> ·
   <a href="#cómo-funciona-por-dentro">Cómo funciona</a> ·
   <a href="DESPLIEGUE.md">Desplegar</a>
 </p>
@@ -61,7 +62,8 @@ Está en producción. Las dos mitades se pueden tocar:
 | | |
 |---|---|
 | 📱 **El bot** | [**@smartreport_sv_bot**](https://t.me/smartreport_sv_bot): *Iniciar*, una foto, tu ubicación |
-| 🗺️ **El tablero** | [**smart-report-sv.duckdns.org**](https://smart-report-sv.duckdns.org) |
+| 🏠 **Qué es** | [**smart-report-sv.duckdns.org/bienvenida**](https://smart-report-sv.duckdns.org/bienvenida): cómo funciona, capturas y lo medido |
+| 🗺️ **El tablero** | [**smart-report-sv.duckdns.org/entrar**](https://smart-report-sv.duckdns.org/entrar) |
 | 🔑 **Usuario de prueba** | En *Usuario de prueba*, contraseña **`demo-Are2G6f1pOvg`** |
 | 🩺 **Estado** | [`/health`](https://smart-report-sv.duckdns.org/health): base, esquema, modelo y almacenamiento |
 
@@ -256,7 +258,7 @@ El razonamiento completo, y lo que cada decisión costó descubrir, está en
 | 4 · Agrupación | 🟡 abierta | faltan 200 reportes agrupados a mano |
 | 5 · El tablero | 🟡 abierta | falta que alguien que no lo vio lo entienda solo |
 | 6 · Despacho y cierre | ✅ cerrada | ciclo real completo, de la foto al aviso de cerrado |
-| 7 · Tiempo real y E2E | ✅ cerrada | SSE sobre `LISTEN/NOTIFY`, 11 recorridos en CI |
+| 7 · Tiempo real y E2E | ✅ cerrada | SSE sobre `LISTEN/NOTIFY`, 14 recorridos en CI |
 | 8 · Despliegue | ✅ cerrada | un reporte real de punta a punta en producción, con su costo medido |
 
 Las fases abiertas lo están porque **sus verificaciones piden datos que todavía
@@ -323,7 +325,7 @@ Usa un bot **distinto** del de producción: un bot admite un solo webhook, y
 |---|---|
 | `make test` | pytest contra la base levantada |
 | `make lint` | ruff, ESLint y `tsc --noEmit` |
-| `make e2e` | los once recorridos contra el sistema levantado |
+| `make e2e` | los catorce recorridos contra el sistema levantado |
 | `make tunnel` | túnel HTTPS y registro del webhook en Telegram |
 | `make bench` · `make accuracy` · `make grouping-eval` | los que **miden**: costo, exactitud y las dos tasas de agrupación |
 

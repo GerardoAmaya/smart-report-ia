@@ -53,9 +53,9 @@ que existe:
 - Despacho: asignar cuadrilla, cerrar con foto de evidencia, y **aviso de
   vuelta a todos los que reportaron**, encolado y con reintentos
 - Tablero en vivo por SSE sobre `LISTEN/NOTIFY`, sin sondeo
-- Once pruebas extremo a extremo con Playwright contra el sistema levantado
+- Catorce pruebas extremo a extremo con Playwright contra el sistema levantado
 - Veinte migraciones, una por tabla, y seeders versionados aparte
-- 337 pruebas y 11 recorridos en verde, CI en verde
+- 337 pruebas y 14 recorridos en verde, CI en verde
 
 **La fase 6 se cerró el 15 de septiembre de 2026.** Un reporte real desde un
 teléfono recorrió todo —foto, ubicación, propuesta, confirmación, asignación,
@@ -693,6 +693,17 @@ decia que era esto («Lo que ves en la calle, atendido»), una palabra que rotab
 y una cinta de seis pasos: se movia mucho y explicaba poco. Ahora dice que es,
 como funciona en una frase y tres pasos quietos.
 
+**La presentacion es otra pagina, no la entrada.** `/bienvenida` explica el
+proyecto a quien llega de fuera —como funciona, capturas de produccion, lo
+medido— y `/entrar` sigue siendo la puerta corta de quien despacha. Sin sesion,
+`/` manda a la bienvenida la primera vez y a entrar si ese navegador ya entro
+alguna vez (`smart-report:ya-entro`): a un operador con la sesion vencida no hay
+que presentarle el sistema cada mañana. Tres reglas: sin datos en vivo, por lo
+mismo que la entrada; lo que no esta medido dice «pendiente»; y nada aparece al
+desplazarse, porque una seccion que espera al scroll sale vacia en una captura
+o en la vista previa de un enlace. Las capturas son las de `capturas.mjs`
+pasadas a WebP en `public/bienvenida/`; si se rehacen, se rehacen tambien ahi.
+
 ---
 
 ## Convenciones
@@ -753,7 +764,7 @@ no del proyecto:
 | `make accuracy` | exactitud de clasificación, con las confirmaciones |
 | `make grouping` | casos y evidencia de cada unión |
 | `make grouping-eval f=…` | las dos tasas, por separado |
-| `make e2e` | los once recorridos contra el sistema levantado |
+| `make e2e` | los catorce recorridos contra el sistema levantado |
 | `make e2e-up` | solo levanta el sistema con el Telegram falso |
 | `make revision m="…"` | nueva migración autogenerada |
 | `make nuke` | baja todo y borra los datos |

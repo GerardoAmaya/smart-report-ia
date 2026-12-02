@@ -12,6 +12,3 @@ node_modules/
 next-env.d.ts
 *.tsbuildinfo
 .DS_Store
-
-# Intermedias de capturas.mjs: van a public/bienvenida como WebP.
-docs/capturas/movil-*.png

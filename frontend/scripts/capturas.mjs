@@ -66,15 +66,6 @@ try {
   });
   const pagina = await contexto.newPage();
 
-  // La portada de la bienvenida, con el ejemplo animado ya terminado.
-  if (toca("bienvenida")) {
-    await pagina.goto(`${BASE}/bienvenida`);
-    await pagina.getByText(/Queda aparte, marcado como dudoso/).waitFor({ timeout: 15000 });
-    await pagina.waitForTimeout(800);
-    await pagina.screenshot({ path: `${DESTINO}/bienvenida.jpg`, quality: 82 });
-    console.log(`  ${DESTINO}/bienvenida.jpg`);
-  }
-
   await pagina.goto(`${BASE}/entrar`);
   // La conversacion con el bot, de la bienvenida: los textos salen del codigo
   // del bot, asi que esta captura se rehace sin telefono ni reporte real.
@@ -194,17 +185,15 @@ try {
     await tel.screenshot({ path: `${DESTINO}/movil.png` });
     console.log(`  ${DESTINO}/movil.png`);
 
-    // Las tres del telefono que usa la bienvenida: la cola, el caso y el mapa.
+    // Las del telefono que usan la bienvenida y el README: la cola y el caso.
     // Se cambia con la barra de abajo, como lo haria una persona.
     if (toca("movil-pestanas")) {
       await tel.goto(`${BASE}/?caso=${primero.id}`);
       await tel.waitForTimeout(3500);
       await tel.screenshot({ path: `${DESTINO}/movil-caso.png` });
       console.log(`  ${DESTINO}/movil-caso.png`);
-      for (const [pestana, nombre, espera] of [
-        ["Cola", "movil-cola.png", 2000],
-        ["Mapa", "movil-mapa.png", 6000],
-      ]) {
+      // El mapa no: en el telefono los casos quedaban pegados al borde.
+      for (const [pestana, nombre, espera] of [["Cola", "movil-cola.png", 2000]]) {
         await tel
           .getByRole("navigation", { name: "Secciones" })
           .getByRole("button", { name: pestana, exact: true })

@@ -31,6 +31,9 @@ import { mkdir } from "node:fs/promises";
 import { chromium } from "@playwright/test";
 
 const BASE = process.env.BASE_URL ?? "http://localhost:3100";
+// La API: en produccion es el mismo origen (Caddy reparte por ruta); en local
+// vive aparte, en el 8000. Pedirle la cola a 3100 devolvia el HTML de Next.
+const API = process.env.API_URL ?? (process.env.BASE_URL ? BASE : "http://localhost:8000");
 const PASSWORD = process.env.DEMO_PASSWORD;
 const DESTINO = process.env.DESTINO ?? "../docs/capturas";
 const SOLO = process.env.SOLO ? new Set(process.env.SOLO.split(",")) : null;
@@ -64,6 +67,17 @@ try {
   const pagina = await contexto.newPage();
 
   await pagina.goto(`${BASE}/entrar`);
+  // La conversacion con el bot, de la bienvenida: los textos salen del codigo
+  // del bot, asi que esta captura se rehace sin telefono ni reporte real.
+  if (toca("bot")) {
+    await pagina.goto(`${BASE}/bienvenida`);
+    const chat = pagina.locator("#conversacion-bot");
+    await chat.scrollIntoViewIfNeeded();
+    await pagina.waitForTimeout(1000);
+    await chat.screenshot({ path: `${DESTINO}/bot.png` });
+    console.log(`  ${DESTINO}/bot.png`);
+    await pagina.goto(`${BASE}/entrar`);
+  }
   if (toca("entrada")) {
     // El mapa de fondo carga teselas y recorre colonias despacio.
     await pagina.waitForTimeout(6000);
@@ -83,7 +97,7 @@ try {
   // la regla de resolucion del tunel y se va al servidor real por otro puerto.
   const cola = await pagina.evaluate(
     async (base) => (await fetch(`${base}/board/cases`, { credentials: "include" })).json(),
-    BASE,
+    API,
   );
   const primero = cola.cases[0];
   if (!primero) throw new Error("No hay casos: la captura del caso saldria vacia.");

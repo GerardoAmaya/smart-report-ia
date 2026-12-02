@@ -20,7 +20,7 @@
 <p align="center">
   <a href="https://github.com/GerardoAmaya/smart-report-ia/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/GerardoAmaya/smart-report-ia/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://smart-report-sv.duckdns.org/health"><img alt="En producción" src="https://img.shields.io/badge/producción-en%20línea-1f6f5c"></a>
-  <img alt="Pruebas" src="https://img.shields.io/badge/pruebas-337%20%2B%209%20E2E-1f6f5c">
+  <img alt="Pruebas" src="https://img.shields.io/badge/pruebas-339%20%2B%2014%20E2E-1f6f5c">
   <img alt="Costo de infraestructura" src="https://img.shields.io/badge/infraestructura-USD%200%2Fmes-c77b23">
 </p>
 
@@ -100,16 +100,19 @@ problema real queda escondido detrás de un ticket resuelto.
 
 ### Para quien reporta
 
-Un hueco anegado en Mejicanos. Foto, ubicación por el botón nativo de Telegram,
-y listo: menos de un minuto, sin instalar nada.
-
-![Conversación con el bot: foto del problema y petición de la ubicación](docs/capturas/bot-reportar.jpg)
+Foto, ubicación por el botón nativo de Telegram, y la propuesta del modelo para
+confirmar con un botón: menos de un minuto, sin instalar nada.
 
 Y lo que casi nadie construye: **el aviso de vuelta**, a todos los que
 reportaron y no solo al primero. Cada mensaje dice cuál de sus reportes es
-—cuándo lo mandó y dónde— porque la categoría sola no lo distingue.
+—cuándo lo mandó y dónde— porque la categoría sola no lo distingue, y el de
+cierre lleva la foto del arreglo para que quien reportó lo compruebe.
 
-![El bot avisando: asignado, en curso, y resuelto con la nota del operador](docs/capturas/bot-ciclo.jpg)
+![El bot: la foto y la ubicación, la propuesta del modelo, y el aviso de cierre con la foto del arreglo](docs/capturas/bot.png)
+
+Los textos salen del código del bot (`python -m app.conversacion_bot`), así que
+la imagen se rehace sin teléfono y nunca se queda vieja. Las fotos son las del
+primer reporte real; la hora, la dirección y el punto, de ejemplo.
 
 ### Para quien despacha
 

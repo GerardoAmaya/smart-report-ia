@@ -55,7 +55,7 @@ que existe:
 - Tablero en vivo por SSE sobre `LISTEN/NOTIFY`, sin sondeo
 - Catorce pruebas extremo a extremo con Playwright contra el sistema levantado
 - Veinte migraciones, una por tabla, y seeders versionados aparte
-- 337 pruebas y 14 recorridos en verde, CI en verde
+- 339 pruebas y 14 recorridos en verde, CI en verde
 
 **La fase 6 se cerró el 15 de septiembre de 2026.** Un reporte real desde un
 teléfono recorrió todo —foto, ubicación, propuesta, confirmación, asignación,
@@ -704,6 +704,16 @@ desplazarse, porque una seccion que espera al scroll sale vacia en una captura
 o en la vista previa de un enlace. Las capturas son las de `capturas.mjs`
 pasadas a WebP en `public/bienvenida/`, las del telefono incluidas
 (`SOLO=movil,movil-pestanas`); si se rehacen, se rehacen tambien ahi.
+
+**La conversacion con el bot se dibuja, no se captura.** Las capturas de
+Telegram del README salieron sin tildes, con el bot anterior y con la
+direccion de quien probo: envejecen con cada cambio de un texto y rehacerlas
+pide un telefono y un reporte real. `python -m app.conversacion_bot` arma la
+conversacion llamando a las mismas funciones del bot y la deja en
+`conversacion-bot.json`, que la bienvenida dibuja; una prueba falla en CI si el
+JSON no coincide con lo que el codigo dice hoy. Las fotos son las del primer
+reporte real; la hora, la direccion y el punto son de ejemplo, y la pagina lo
+dice.
 
 ---
 

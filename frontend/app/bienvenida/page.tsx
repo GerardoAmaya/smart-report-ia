@@ -34,6 +34,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { CambiarTema } from "@/componentes/CambiarTema";
 import { MarcaTelegram } from "@/componentes/Marcas-svg";
+import { ConversacionBot } from "@/componentes/bienvenida/ConversacionBot";
 import { TresReportesUnCaso } from "@/componentes/bienvenida/TresReportesUnCaso";
 
 export const metadata: Metadata = {
@@ -131,28 +132,35 @@ const MEDIDO = [
   {
     valor: "USD 0,0015",
     titulo: "por reporte",
-    texto: "De la foto al aviso de cierre. Medido en producción con un reporte real (n=1); el 98 % es el modelo.",
+    texto:
+      "De la foto al aviso de cierre. Medido en producción con un reporte real (n=1); el 98 % es el modelo.",
   },
   {
     valor: "1,9 s",
     titulo: "hasta la propuesta del modelo",
-    texto: "Categoría y urgencia sugeridas para un reporte real, en el servidor desplegado (n=1).",
+    texto:
+      "Categoría y urgencia sugeridas para un reporte real, en el servidor desplegado (n=1).",
   },
   {
     valor: "USD 0",
     titulo: "al mes de infraestructura",
-    texto: "Oracle Always Free, Cloudflare R2, DuckDNS y Caddy: niveles gratuitos permanentes, no de prueba.",
+    texto:
+      "Oracle Always Free, Cloudflare R2, DuckDNS y Caddy: niveles gratuitos permanentes, no de prueba.",
   },
   {
-    valor: "337 + 14",
+    valor: "339 + 14",
     titulo: "pruebas y recorridos E2E",
-    texto: "Los recorridos corren contra el sistema levantado, con el webhook real y un Telegram falso.",
+    texto:
+      "Los recorridos corren contra el sistema levantado, con el webhook real y un Telegram falso.",
   },
 ];
 
 const PENDIENTE = [
   ["Exactitud de la clasificación", "faltan 200 fotos etiquetadas"],
-  ["Agrupaciones incorrectas y perdidas", "faltan 200 reportes agrupados a mano"],
+  [
+    "Agrupaciones incorrectas y perdidas",
+    "faltan 200 reportes agrupados a mano",
+  ],
 ];
 
 const STACK = [
@@ -170,7 +178,13 @@ const STACK = [
   "Playwright · GitHub Actions",
 ];
 
-function Ventana({ titulo, children }: { titulo: string; children: React.ReactNode }) {
+function Ventana({
+  titulo,
+  children,
+}: {
+  titulo: string;
+  children: React.ReactNode;
+}) {
   return (
     <div className="overflow-hidden rounded-xl border bg-card shadow-2xl shadow-black/5">
       <div className="flex items-center gap-1.5 border-b bg-muted/60 px-3 py-2">
@@ -221,7 +235,10 @@ function Telefono({
 
 const TELEFONOS = [
   { archivo: "movil-cola.webp", alt: "La cola de casos en el teléfono" },
-  { archivo: "movil-caso.webp", alt: "Un caso cerrado con la foto del arreglo, en el teléfono" },
+  {
+    archivo: "movil-caso.webp",
+    alt: "Un caso cerrado con la foto del arreglo, en el teléfono",
+  },
   { archivo: "movil-resumen.webp", alt: "El resumen en el teléfono" },
 ];
 
@@ -237,14 +254,23 @@ function Acciones({ className }: { className?: string }) {
   return (
     <div className={className}>
       <div className="flex flex-wrap gap-3">
-        <Button asChild size="lg" className="h-11 px-5 xl:h-12 xl:px-6 xl:text-base">
+        <Button
+          asChild
+          size="lg"
+          className="h-11 px-5 xl:h-12 xl:px-6 xl:text-base"
+        >
           <Link href="/entrar">
             <Eye className="size-4" />
             Probar la demo
             <ArrowRight className="size-4" />
           </Link>
         </Button>
-        <Button asChild size="lg" variant="outline" className="h-11 px-5 xl:h-12 xl:px-6 xl:text-base">
+        <Button
+          asChild
+          size="lg"
+          variant="outline"
+          className="h-11 px-5 xl:h-12 xl:px-6 xl:text-base"
+        >
           <a href={BOT} target="_blank" rel="noreferrer">
             <MarcaTelegram className="size-4" />
             Reportar por Telegram
@@ -254,7 +280,10 @@ function Acciones({ className }: { className?: string }) {
       <p className="mt-3 text-xs text-muted-foreground">
         La demo entra como invitado, que solo mira: los casos son reales. La
         contraseña está en el{" "}
-        <a href={`${REPO}#readme`} className="underline underline-offset-2 hover:text-foreground">
+        <a
+          href={`${REPO}#readme`}
+          className="underline underline-offset-2 hover:text-foreground"
+        >
           README
         </a>
         .
@@ -281,9 +310,15 @@ export default function Bienvenida() {
             <span className="font-semibold tracking-tight">Smart Report</span>
           </Link>
           <nav className="hidden items-center gap-5 text-sm text-muted-foreground md:flex">
-            <a href="#como-funciona" className="hover:text-foreground">Cómo funciona</a>
-            <a href="#que-hace" className="hover:text-foreground">Qué hace</a>
-            <a href="#como-esta-hecho" className="hover:text-foreground">Cómo está hecho</a>
+            <a href="#como-funciona" className="hover:text-foreground">
+              Cómo funciona
+            </a>
+            <a href="#que-hace" className="hover:text-foreground">
+              Qué hace
+            </a>
+            <a href="#como-esta-hecho" className="hover:text-foreground">
+              Cómo está hecho
+            </a>
           </nav>
           <div className="ml-auto flex items-center gap-1">
             <CambiarTema />
@@ -316,12 +351,17 @@ export default function Bienvenida() {
               </p>
               <h1 className="mt-5 text-4xl leading-[1.04] font-semibold tracking-tight text-balance sm:text-5xl lg:text-[3.6rem] xl:text-[3.9rem]">
                 Los problemas de la calle,{" "}
-                <span className="texto-degradado">reportados con una foto.</span>
+                <span className="texto-degradado">
+                  reportados con una foto.
+                </span>
               </h1>
               <p className="mt-6 max-w-xl text-lg text-pretty text-muted-foreground xl:text-xl">
-                Los vecinos mandan una foto por Telegram. La IA propone qué es, el
-                código junta los reportes del mismo problema, y quien despacha ve{" "}
-                <span className="font-medium text-foreground">un caso con su evidencia</span>{" "}
+                Los vecinos mandan una foto por Telegram. La IA propone qué es,
+                el código junta los reportes del mismo problema, y quien
+                despacha ve{" "}
+                <span className="font-medium text-foreground">
+                  un caso con su evidencia
+                </span>{" "}
                 en vez de cuatro reportes sueltos.
               </p>
               <Acciones className="mt-8" />
@@ -338,9 +378,10 @@ export default function Bienvenida() {
               El modelo propone, el código decide.
             </h2>
             <p className="mt-4 max-w-2xl text-muted-foreground">
-              El riesgo de un sistema así es agrupar mal en silencio: juntar dos huecos
-              distintos, que la cuadrilla arregle uno y cierre los dos. Por eso la IA
-              solo sugiere, y lo que no se puede sostener se marca y espera a una persona.
+              El riesgo de un sistema así es agrupar mal en silencio: juntar dos
+              huecos distintos, que la cuadrilla arregle uno y cierre los dos.
+              Por eso la IA solo sugiere, y lo que no se puede sostener se marca
+              y espera a una persona.
             </p>
             <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {PASOS.map(({ icono: Icono, titulo, texto }, i) => (
@@ -349,13 +390,67 @@ export default function Bienvenida() {
                     <span className="grid size-9 place-items-center rounded-lg bg-primary/10 text-primary">
                       <Icono className="size-4.5" />
                     </span>
-                    <span className="font-mono text-xs text-muted-foreground">0{i + 1}</span>
+                    <span className="font-mono text-xs text-muted-foreground">
+                      0{i + 1}
+                    </span>
                   </div>
                   <h3 className="mt-4 font-semibold">{titulo}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{texto}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {texto}
+                  </p>
                 </li>
               ))}
             </ol>
+          </div>
+        </section>
+
+        {/* --- Desde el bot --- */}
+        <section className="border-b">
+          <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
+            <div className="grid gap-x-16 gap-y-8 lg:grid-cols-2">
+              <div>
+                <p className="inline-flex items-center gap-2 font-mono text-xs font-medium tracking-wider text-primary uppercase">
+                  <MarcaTelegram className="size-3.5" /> Desde el bot
+                </p>
+                <h2 className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+                  Reportar es mandar una foto.
+                </h2>
+                <p className="mt-4 text-pretty text-muted-foreground">
+                  Quien reporta está parado frente al problema y con prisa. No
+                  instala nada ni llena un formulario: le escribe al bot como a
+                  cualquier contacto, y el bot le avisa cuando alguien va y
+                  cuando quedó resuelto.
+                </p>
+              </div>
+              <div className="lg:pt-9">
+                <ul className="space-y-2 border-l-2 border-primary/30 pl-4 text-sm">
+                  <li>
+                    La ubicación sale del botón de Telegram, nunca de la foto:
+                    Telegram le borra los datos
+                  </li>
+                  <li>
+                    Lo que escribe la persona es una pista para el modelo, nunca
+                    una instrucción
+                  </li>
+                  <li>
+                    Cada aviso dice cuál de sus reportes es: cuándo lo mandó y
+                    dónde
+                  </li>
+                  <li>
+                    El webhook contesta sin una sola llamada de red saliente: la
+                    respuesta va en el cuerpo
+                  </li>
+                </ul>
+                <p className="mt-6 text-xs text-muted-foreground">
+                  Los textos son los del bot, generados desde su código; las
+                  fotos son las del primer reporte real. La hora, la dirección y
+                  el punto son de ejemplo.
+                </p>
+              </div>
+            </div>
+            <div id="conversacion-bot" className="mt-14">
+              <ConversacionBot />
+            </div>
           </div>
         </section>
 
@@ -367,8 +462,8 @@ export default function Bienvenida() {
               El tablero, tal como se ve.
             </h2>
             <p className="mt-4 max-w-2xl text-muted-foreground">
-              Capturas de producción, sacadas por un guion para que se puedan rehacer
-              cuando cambie el diseño.
+              Capturas de producción, sacadas por un guion para que se puedan
+              rehacer cuando cambie el diseño.
             </p>
 
             <div className="mt-14 space-y-20">
@@ -417,9 +512,9 @@ export default function Bienvenida() {
                 El tablero también va en la calle.
               </h2>
               <p className="mt-4 text-pretty text-muted-foreground">
-                Quien supervisa desde el sitio ve la cola, abre el caso y revisa la foto
-                del arreglo desde el navegador del celular, sin instalar nada. La barra
-                de abajo queda al alcance del pulgar.
+                Quien supervisa desde el sitio ve la cola, abre el caso y revisa
+                la foto del arreglo desde el navegador del celular, sin instalar
+                nada. La barra de abajo queda al alcance del pulgar.
               </p>
             </div>
 
@@ -456,8 +551,8 @@ export default function Bienvenida() {
               Medido, no supuesto.
             </h2>
             <p className="mt-4 max-w-2xl text-muted-foreground">
-              Cada número sale de una medición. Lo que todavía no se puede medir dice
-              «pendiente» en vez de inventarse.
+              Cada número sale de una medición. Lo que todavía no se puede medir
+              dice «pendiente» en vez de inventarse.
             </p>
 
             <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -467,7 +562,9 @@ export default function Bienvenida() {
                     {m.valor}
                   </p>
                   <p className="mt-1 text-sm font-medium">{m.titulo}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{m.texto}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                    {m.texto}
+                  </p>
                 </div>
               ))}
             </div>
@@ -480,7 +577,9 @@ export default function Bienvenida() {
                 >
                   <div>
                     <p className="text-sm font-medium">{que}</p>
-                    <p className="mt-1 text-sm text-muted-foreground">Pendiente: {falta}</p>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      Pendiente: {falta}
+                    </p>
                   </div>
                   <span className="shrink-0 rounded-full border border-atencion/40 bg-atencion/10 px-2.5 py-0.5 text-xs font-medium text-atencion">
                     Sin muestra
@@ -489,8 +588,8 @@ export default function Bienvenida() {
               ))}
             </div>
             <p className="mt-3 text-xs text-muted-foreground">
-              El código que mide las dos ya existe, y avisa cuando la muestra no alcanza
-              en vez de dar un número.
+              El código que mide las dos ya existe, y avisa cuando la muestra no
+              alcanza en vez de dar un número.
             </p>
 
             <h3 className="mt-14 text-sm font-semibold">Con qué está hecho</h3>
@@ -511,7 +610,8 @@ export default function Bienvenida() {
                 rel="noreferrer"
                 className="inline-flex items-center gap-1 font-medium text-primary underline-offset-4 hover:underline"
               >
-                Las decisiones de arquitectura, con su porqué <ExternalLink className="size-3.5" />
+                Las decisiones de arquitectura, con su porqué{" "}
+                <ExternalLink className="size-3.5" />
               </a>
               <a
                 href={REPO}
@@ -548,7 +648,8 @@ export default function Bienvenida() {
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-6 text-sm text-muted-foreground sm:px-6">
           <span>Smart Report · proyecto de portafolio</span>
           <span>
-            Hecho por <span className="font-medium text-foreground">Gerardo Amaya</span>
+            Hecho por{" "}
+            <span className="font-medium text-foreground">Gerardo Amaya</span>
           </span>
           <a
             href={REPO}

@@ -1,0 +1,57 @@
+{
+  "reportar": [
+    {
+      "de": "persona",
+      "foto": "bache",
+      "hora": "10:42"
+    },
+    {
+      "de": "bot",
+      "texto": "Recibí la foto. Ahora mandame la ubicación con el botón de abajo, para saber dónde está.",
+      "hora": "10:42"
+    },
+    {
+      "de": "persona",
+      "ubicacion": true,
+      "hora": "10:42"
+    },
+    {
+      "de": "bot",
+      "texto": "Listo, ya tengo la foto y la ubicación. Dame unos segundos, estoy revisando la foto y te digo qué creo que es.\n\nSi querés, escribime qué pasó. Ayuda a no confundirlo con otro reporte cercano.",
+      "hora": "10:42"
+    },
+    {
+      "de": "bot",
+      "texto": "Revisé tu reporte y creo que es:\n\nCalle o acera (urgente)\nBache profundo en el pavimento que obstruye el paso de vehículos y personas, creando riesgo de accidentes y daños.\n\n¿Es correcto?",
+      "botones": [
+        "Sí, es correcto",
+        "No, es otra cosa"
+      ],
+      "hora": "10:42"
+    },
+    {
+      "de": "bot",
+      "texto": "Confirmado, gracias.\n\nCalle o acera (urgente)\n\nTe aviso por aquí cuando se atienda.",
+      "hora": "10:43",
+      "reemplaza": true
+    }
+  ],
+  "avisos": [
+    {
+      "de": "bot",
+      "texto": "Tu reporte sobre la calle o acera ya fue asignado a Cuadrilla de bacheo. Te aviso cuando esté resuelto.\n\nEs el que mandaste el viernes 20 de noviembre, 10:42 a. m., en Colonia Manuel José Arce, San Salvador.\nEste es el punto: https://maps.google.com/?q=13.699000,-89.236000\n\nDirección: © colaboradores de OpenStreetMap",
+      "hora": "11:05"
+    },
+    {
+      "de": "bot",
+      "texto": "Ya están trabajando en lo que reportaste sobre la calle o acera.\n\nEs el que mandaste el viernes 20 de noviembre, 10:42 a. m., en Colonia Manuel José Arce, San Salvador.\nEste es el punto: https://maps.google.com/?q=13.699000,-89.236000\n\nDirección: © colaboradores de OpenStreetMap",
+      "hora": "13:20"
+    },
+    {
+      "de": "bot",
+      "texto": "Lo que reportaste sobre la calle o acera quedó resuelto.\n\nYa se pavimentó.\n\nEs el que mandaste el viernes 20 de noviembre, 10:42 a. m., en Colonia Manuel José Arce, San Salvador.\nEste es el punto: https://maps.google.com/?q=13.699000,-89.236000\n\nGracias por reportarlo.\n\nDirección: © colaboradores de OpenStreetMap",
+      "foto": "arreglo",
+      "hora": "15:48"
+    }
+  ]
+}

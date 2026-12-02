@@ -26,9 +26,10 @@ test("quien llega por primera vez ve la bienvenida, completa y sin esperar al sc
   await expect(page.getByText("2 reportes", { exact: true })).toBeVisible();
 
   // Las capturas cargan de verdad: una ruta mal escrita deja un marco vacio y
-  // no da ningun error. Cuatro del escritorio y tres del telefono.
+  // no da ningun error. Cuatro del escritorio, tres del telefono y las dos fotos
+  // de la conversacion con el bot.
   const capturas = page.locator('img[src^="/bienvenida/"]');
-  await expect(capturas).toHaveCount(7);
+  await expect(capturas).toHaveCount(9);
   for (const img of await capturas.all()) {
     await img.scrollIntoViewIfNeeded();
     await expect

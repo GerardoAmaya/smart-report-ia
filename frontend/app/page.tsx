@@ -22,6 +22,7 @@ import { Suspense, useEffect, useState } from "react";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { marcarQueEntro, yaEntro } from "@/lib/visita";
 import { useSesion } from "@/lib/sesion";
 import { BotonAsistente } from "@/componentes/Asistente";
 import { Buscador } from "@/componentes/Buscador";
@@ -107,8 +108,12 @@ function Tablero() {
   };
 
   useEffect(() => {
-    if (sinSesion) router.replace("/entrar");
+    if (sinSesion) router.replace(yaEntro() ? "/entrar" : "/bienvenida");
   }, [sinSesion, router]);
+
+  useEffect(() => {
+    if (perfil) marcarQueEntro();
+  }, [perfil]);
 
   if (cargando) {
     return <Cargando />;

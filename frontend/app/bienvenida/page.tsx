@@ -28,6 +28,7 @@ import {
   ExternalLink,
   Eye,
   Layers,
+  LogIn,
   Smartphone,
 } from "lucide-react";
 
@@ -323,7 +324,10 @@ export default function Bienvenida() {
           <div className="ml-auto flex items-center gap-1">
             <CambiarTema />
             <Button asChild variant="outline" size="sm">
-              <Link href="/entrar">Entrar</Link>
+              <Link href="/entrar">
+                <LogIn className="size-4" />
+                Entrar
+              </Link>
             </Button>
           </div>
         </div>

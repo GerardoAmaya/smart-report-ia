@@ -482,6 +482,10 @@ El GIF del README sale de otro guion, `frontend/scripts/gif.mjs`, que graba un
 recorrido real con el invitado y lo pasa por ffmpeg. Pesa menos de 5 MB a 7
 cuadros y 800 px; a 10 cuadros y 960 px eran 11, y el mapa 3D girando es lo que
 mas pesa.
+Y el video, `frontend/scripts/video.mjs`: MP4 de un minuto a 1920 px, con una
+pregunta real al asistente. No usa la grabacion de Playwright, que deja el
+texto borroso: pide los cuadros al navegador y ffmpeg los monta. El MP4 no va
+al repositorio.
 
 **El despliegue es una maquina con el compose, no un proveedor administrado.**
 Sale gratis y permanente —Oracle Always Free, R2, DuckDNS, Caddy— y el unico

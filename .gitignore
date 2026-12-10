@@ -12,3 +12,7 @@ node_modules/
 next-env.d.ts
 *.tsbuildinfo
 .DS_Store
+
+# El video del recorrido (scripts/video.mjs): pesa 12 MB y se sube a donde se
+# vaya a mostrar, no al repositorio.
+docs/capturas/recorrido.mp4
